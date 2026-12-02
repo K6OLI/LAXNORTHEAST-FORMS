@@ -1,0 +1,7 @@
+Form:LAXNORTHEAST_SitRep.html,LAXNORTHEAST_SitRep.html
+To:LAC-MAC;LAXNORTHEAST
+
+Subject:<var Subjectline>
+Readonly:True
+Msg:
+<var parseme>

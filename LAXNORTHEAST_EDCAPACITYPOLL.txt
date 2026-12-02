@@ -1,0 +1,7 @@
+Form:LAXNORTHEAST_EDCAPACITYPOLL.html,LAXNORTHEAST_EDCAPACITYPOLL.html
+To:LAC-MAC;LAXNORTHEAST
+
+Subject:<var Subjectline>
+Readonly:True
+Msg:
+<var parseme>

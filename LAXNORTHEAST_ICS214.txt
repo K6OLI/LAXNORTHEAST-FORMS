@@ -1,0 +1,7 @@
+Form:LAXNORTHEAST_ICS214.html,LAXNORTHEAST_ICS214.html
+To:LAC-MAC;LAXNORTHEAST
+
+Subject:<var Subjectline>
+Readonly:True
+Msg:
+<var parseme>

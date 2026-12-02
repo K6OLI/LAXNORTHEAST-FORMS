@@ -1,0 +1,7 @@
+Form:LAXNORTHEAST_ResourceRequest.html,LAXNORTHEAST_ResourceRequest.html
+To:LAC-MAC;LAXNORTHEAST
+
+Subject:<var Subjectline>
+Readonly:True
+Msg:
+<var parseme>

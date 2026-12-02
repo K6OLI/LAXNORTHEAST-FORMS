@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Activity Log (ICS 214)</title>
+<style>
+/* ── LA COUNTY HOSPITAL FORMS DESIGN SYSTEM v09 ── */
+:root {
+    --navy:          #1B2A4A;
+    --navy-mid:      #2C4270;
+    --navy-light:    #E8EDF5;
+    --gold:          #B8860B;
+    --gold-light:    #FFF3CD;
+    --surface:       #F4F6F9;
+    --white:         #FFFFFF;
+    --border:        #BFC8D6;
+    --border-dark:   #8596AB;
+    --text-primary:  #1B2A4A;
+    --text-secondary:#4A5A72;
+    --text-muted:    #6E7F96;
+    --info:          #0B6090;   --info-bg:    #E0F0FA;
+    --warn:          #7A4F00;   --warn-bg:    #FFF0D0;
+    --ok:            #1A5C2A;   --ok-bg:      #D6F0DE;
+    --danger:        #8B1A1A;   --danger-bg:  #FAE0E0;
+    --radius:        8px;
+    --shadow-sm:     0 1px 4px rgba(27,42,74,0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--surface);
+    color: var(--text-primary);
+    line-height: 1.55;
+    padding: 16px;
+    font-size: 16px;
+}
+
+.container { max-width: 900px; margin: 0 auto; }
+
+/* ── Header ── */
+header {
+    background: var(--navy);
+    color: var(--white);
+    border-radius: var(--radius) var(--radius) 0 0;
+    padding: 16px 24px 14px;
+    border-bottom: 4px solid var(--gold);
+}
+.header-badge {
+    display: inline-block;
+    background: var(--gold); color: var(--navy);
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 20px; margin-bottom: 8px;
+}
+header h1  { font-size: 1.45rem; font-weight: 700; margin-bottom: 3px; }
+header .subtitle { font-size: 0.82rem; opacity: 0.82; }
+
+/* ── Sections ── */
+section {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: none;
+    padding: 18px 22px;
+    box-shadow: var(--shadow-sm);
+}
+section.first { border-top: 1px solid var(--border); }
+section:last-of-type { border-radius: 0 0 var(--radius) var(--radius); }
+.operator-section { border-top: 3px solid var(--navy) !important; }
+.export-section   { border-top: 3px solid var(--gold) !important; }
+.import-section   { background: var(--navy-light); border-top: 3px solid var(--text-muted) !important; }
+
+h2 {
+    font-size: 0.78rem; font-weight: 700;
+    color: var(--navy); text-transform: uppercase; letter-spacing: 0.06em;
+    padding-bottom: 8px; margin-bottom: 14px;
+    border-bottom: 2px solid var(--navy-light);
+    display: flex; align-items: center; gap: 8px;
+}
+h2::before {
+    content: ''; display: block;
+    width: 4px; height: 15px;
+    background: var(--gold); border-radius: 2px; flex-shrink: 0;
+}
+.field-num {
+    background: var(--navy); color: var(--white);
+    font-size: 0.65rem; padding: 1px 6px;
+    border-radius: 10px; font-weight: 700;
+}
+
+/* ── Form Elements ── */
+.field-group { margin-bottom: 14px; }
+.field-group:last-child { margin-bottom: 0; }
+
+label {
+    display: block; font-weight: 600;
+    font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 5px;
+}
+.required::after { content: " *"; color: var(--danger); }
+
+input[type="text"], input[type="date"], input[type="time"],
+input[type="number"], input[type="tel"], input[type="email"],
+input[type="datetime-local"], select, textarea {
+    width: 100%; padding: 9px 12px;
+    border: 2px solid var(--border); border-radius: var(--radius);
+    font-size: 0.95rem; font-family: inherit;
+    color: var(--text-primary); background: var(--white);
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+input:focus, select:focus, textarea:focus {
+    outline: none; border-color: var(--navy-mid);
+    box-shadow: 0 0 0 3px rgba(44,66,112,0.18);
+}
+textarea { resize: vertical; }
+.input-action { display: flex; gap: 8px; }
+.input-action input { flex: 1; }
+.helper-text { font-size: 0.78rem; color: var(--text-muted); font-style: italic; margin-top: 4px; }
+
+/* ── Grids ── */
+.grid-2   { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.grid-3   { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.grid-op  { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 14px; }
+.full { grid-column: 1 / -1; }
+
+@media (max-width: 640px) {
+    .grid-2, .grid-3, .grid-op { grid-template-columns: 1fr; }
+}
+
+/* ── Buttons ── */
+.btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 9px 18px; border: none; border-radius: var(--radius);
+    font-size: 0.9rem; font-weight: 600; cursor: pointer;
+    transition: all 0.15s; white-space: nowrap; font-family: inherit;
+}
+.btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.btn-primary   { background: var(--navy);      color: var(--white); }
+.btn-primary:hover   { background: var(--navy-mid); }
+.btn-secondary { background: var(--text-muted); color: var(--white); }
+.btn-secondary:hover { background: var(--text-secondary); }
+.btn-gold      { background: var(--gold);       color: var(--white); }
+.btn-gold:hover      { background: var(--warn); }
+.btn-danger    { background: var(--danger);     color: var(--white); }
+.btn-danger:hover    { background: #6E1414; }
+.btn-sm  { padding: 6px 13px;  font-size: 0.82rem; }
+.btn-xs  { padding: 3px 8px;   font-size: 0.75rem; }
+
+/* Form controls default to width: 100%; reset button inputs so the Winlink
+   Submit control sizes like neighboring buttons instead of filling the row. */
+input.btn, button.btn { width: auto; }
+
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+/* ── ICS Tables (Resources & Activity Log) ── */
+.ics-table {
+    width: 100%; border-collapse: collapse;
+    font-size: 0.88rem; margin-top: 10px;
+}
+.ics-table th {
+    background: var(--navy); color: var(--white);
+    padding: 9px 10px; text-align: left;
+    font-size: 0.78rem; text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+.ics-table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--navy-light);
+    vertical-align: top;
+}
+.ics-table input[type="text"],
+.ics-table input[type="number"] {
+    padding: 5px 7px; font-size: 0.88rem;
+    border-width: 1px; border-radius: 4px;
+    width: 100%;
+}
+.ics-table textarea {
+    padding: 5px 7px; font-size: 0.88rem;
+    border-width: 1px; border-radius: 4px;
+    width: 100%; min-height: 48px; resize: vertical;
+}
+.ics-table input[readonly] {
+    background: var(--navy-light);
+    color: var(--text-muted);
+    border-color: transparent;
+    text-align: center;
+    cursor: default;
+}
+.no-print-col { width: 46px; text-align: center; }
+.col-datetime { width: 165px; }
+
+/* ── Quick Entry Bar ── */
+.quick-entry-row {
+    background: var(--navy-light);
+}
+.quick-entry-row td {
+    padding: 6px 8px;
+    vertical-align: middle;
+}
+.quick-entry-label {
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 0.82rem;
+    text-align: center;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+.quick-entry-select {
+    width: 100%;
+    padding: 5px 8px;
+    font-size: 0.88rem;
+    border: 1px solid var(--border-dark);
+    border-radius: 4px;
+    background: var(--white);
+    color: var(--text-primary);
+    font-family: inherit;
+}
+.quick-entry-select optgroup {
+    font-weight: 700;
+    color: var(--navy);
+}
+
+/* ── GPS error ── */
+#gps-error {
+    color: var(--danger); font-size: 0.85rem; margin-top: 6px; display: none;
+    background: var(--danger-bg); padding: 8px 12px; border-radius: var(--radius);
+    border: 1px solid var(--danger);
+}
+
+/* ── Viewer Mode & Locked Fields ── */
+.viewer-banner {
+    background: var(--info-bg);
+    border: 2px solid var(--info);
+    color: var(--info);
+    border-radius: var(--radius);
+    padding: 10px 16px;
+    margin: 12px 0;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.viewer-banner .banner-text {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+input.locked-field, textarea.locked-field, select.locked-field {
+    background-color: var(--surface) !important;
+    color: var(--text-primary);
+    cursor: not-allowed;
+    border-color: var(--border);
+}
+
+/* ── Purpose Bar ── */
+.purpose-bar {
+    background: var(--navy-light); border: 1px solid var(--border); border-top: none;
+    padding: 10px 16px; font-size: 0.76rem; color: var(--text-muted); line-height: 1.6;
+    border-radius: 0 0 var(--radius) var(--radius);
+}
+.purpose-bar strong { color: var(--text-secondary); }
+
+/* ── Print ── */
+@media print {
+    @page { size: letter portrait; margin: 0.4in 0.45in; }
+
+    body { background: white; padding: 0; font-size: 10pt; color: #000; line-height: 1.35; }
+    .container { max-width: 100%; }
+
+    header {
+        background: #1B2A4A !important;
+        -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        color: white !important; border-radius: 0; padding: 8px 14px;
+        border-bottom: 3px solid #B8860B;
+    }
+    .header-badge { display: none; }
+    header h1 { font-size: 12pt; }
+    header .subtitle { font-size: 8pt; }
+
+    .export-section, .import-section, .operator-section,
+    .btn-row, .btn, .no-print, .viewer-banner { display: none !important; }
+
+    section {
+        box-shadow: none !important; border: 1px solid #888 !important;
+        border-top: none !important; border-radius: 0; padding: 6px 10px;
+    }
+    section.first { border-top: 1px solid #888 !important; }
+    section:last-of-type { border-radius: 0; }
+
+    h2 { font-size: 8.5pt; padding-bottom: 3px; margin-bottom: 7px; border-bottom-width: 1px; }
+    h2::before { display: none; }
+    label { font-size: 7.5pt; margin-bottom: 2px; }
+    input, select, textarea {
+        padding: 3px 5px; font-size: 10pt;
+        min-height: 18px; border: 1px solid #888; border-radius: 2px;
+    }
+    textarea { overflow: hidden; resize: none; }
+    input::placeholder, textarea::placeholder,
+    input::-webkit-input-placeholder, textarea::-webkit-input-placeholder {
+        color: transparent !important; opacity: 0 !important;
+    }
+    input.print-empty-dt, input.print-empty-dt::-webkit-datetime-edit { color: transparent !important; }
+    .field-group { margin-bottom: 5px; }
+    .grid-2, .grid-3, .grid-op { gap: 6px; }
+
+    .no-print-col, .no-print-row { display: none !important; }
+
+    .ics-table th {
+        background: #1B2A4A !important;
+        -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        color: white !important; font-size: 7.5pt; padding: 4px 6px;
+    }
+    .ics-table td { padding: 3px 6px; font-size: 9.5pt; }
+    .ics-table input[type="text"],
+    .ics-table textarea {
+        font-size: 9.5pt; border: none; background: transparent; padding: 1px 3px;
+    }
+
+    /* Page break before activity log section on large forms */
+    .section-activity { break-before: auto; }
+
+    .purpose-bar { font-size: 7pt; padding: 5px 10px; border-top: none; border-radius: 0; }
+}
+
+    /* ── Email Subject Bar ── */
+    .email-subject-bar {
+        display: flex; align-items: center; gap: 10px;
+        padding: 9px 14px; margin-bottom: 12px;
+        background: var(--navy-light); border: 1px solid var(--border);
+        border-radius: var(--radius); font-size: 0.85rem; flex-wrap: wrap;
+    }
+    .email-subject-label { font-weight: 700; color: var(--text-secondary); white-space: nowrap; }
+    .email-subject-text {
+        font-family: 'Courier New', monospace; font-size: 0.82rem;
+        color: var(--text-primary); flex: 1; min-width: 0; word-break: break-all;
+    }
+    /* ── Activity Log Drag & Drop & Sort ── */
+    .drag-handle {
+        cursor: grab;
+        user-select: none;
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        text-align: center;
+        vertical-align: middle;
+    }
+    .drag-handle:active {
+        cursor: grabbing;
+        color: var(--navy);
+    }
+    tr.dragging {
+        opacity: 0.4;
+        background: var(--navy-light) !important;
+    }
+    tr.drag-over-above {
+        border-top: 2px solid var(--navy) !important;
+    }
+    tr.drag-over-below {
+        border-bottom: 2px solid var(--navy) !important;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+<form id="laxnortheast-ics214-form"
+      method="post"
+      action="http://{FormServer}:{FormPort}"
+      enctype="multipart/form-data"
+      onsubmit="return prepareWinlinkSubmission();">
+    <!-- Winlink Express submission & viewer injection fields. These remain hidden in browser-only use. -->
+    <input type="hidden" name="attached_file" id="winlink-attached-file" value="ICS214.json">
+    <textarea name="attached_text" id="winlink-attached-text" hidden>{var attached_text}</textarea>
+    <textarea name="Msg" id="winlink-message-body" hidden>{var Msg}</textarea>
+    <textarea name="Message" id="winlink-message" hidden>{var Message}</textarea>
+    <textarea name="parseme" id="parseme" hidden>{var parseme}</textarea>
+    <input type="hidden" name="Subjectline" id="winlink-subject">
+
+<!-- ══════════════════════════════════════════════════════ HEADER -->
+<header>
+    <div class="header-left">
+        <div class="header-badge">Los Angeles County</div>
+        <h1>Activity Log — ICS 214</h1>
+        <div class="subtitle">ICS Form 214 v3.1 &nbsp;·&nbsp; Submit originals to Documentation Unit &nbsp;·&nbsp; Individuals retain a copy</div>
+        <div class="header-buttons no-print-row" style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="logSimpleActivity('Check-In')">✔️ In</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="openFormAndLog('HAvBED', 'LAXNORTHEAST_HAvBED.html')">HAvBED</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="openFormAndLog('Resource Request', 'LAXNORTHEAST_ResourceRequest.html')">Resource Request</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="openFormAndLog('ICS 213', 'LAXNORTHEAST_ICS213.html')">ICS 213</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="logSimpleActivity('Check-Out')">✔️ Out</button>
+        </div>
+    </div>
+</header>
+
+<!-- Viewer mode notice banner -->
+<div id="viewer-banner" class="viewer-banner" style="display:none;">
+    <div class="banner-text">
+        <span class="banner-icon">📩</span>
+        <span id="banner-msg">Viewing Received Winlink Activity Log (Read-only mode)</span>
+    </div>
+    <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-lock" onclick="toggleFormLock()">🔓 Unlock All Fields</button>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ SECTION 1–2: Incident & Op Period -->
+<section class="first">
+    <h2><span class="field-num">1–2</span> Incident Name &amp; Operational Period</h2>
+    <div class="field-group">
+        <label for="incident-name" class="required">1. Incident Name</label>
+        <input type="text" id="incident-name" placeholder="Name assigned to the incident" autocomplete="off">
+    </div>
+    <div class="grid-op" style="grid-template-columns:1fr 1fr 1fr 1fr; gap:10px;">
+        <div class="field-group" style="margin-bottom:0">
+            <label for="op-date-from">2. Date From</label>
+            <input type="date" id="op-date-from">
+        </div>
+        <div class="field-group" style="margin-bottom:0">
+            <label for="op-date-to">Date To</label>
+            <input type="date" id="op-date-to">
+        </div>
+        <div class="field-group" style="margin-bottom:0">
+            <label for="op-time-from">Time From (24hr)</label>
+            <input type="time" id="op-time-from">
+        </div>
+        <div class="field-group" style="margin-bottom:0">
+            <label for="op-time-to">Time To (24hr)</label>
+            <input type="time" id="op-time-to">
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ SECTION 3–5: Unit / Resource Info -->
+<section>
+    <h2><span class="field-num">3–5</span> Unit / Resource Information</h2>
+    <div class="grid-3">
+        <div class="field-group">
+            <label for="unit-name">3. Name (Unit or Resource Designator)</label>
+            <input type="text" id="unit-name" placeholder="e.g., Facilities Unit, Safety Officer" autocomplete="off">
+        </div>
+        <div class="field-group">
+            <label for="ics-position">4. ICS Position</label>
+            <input type="text" id="ics-position" placeholder="e.g., Finance Section Chief" autocomplete="off">
+        </div>
+        <div class="field-group">
+            <label for="home-agency">5. Home Agency (and Unit)</label>
+            <input type="text" id="home-agency" placeholder="e.g., Hospital / Agency Name" autocomplete="organization">
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ SECTION 6: Resources Assigned -->
+<section>
+    <h2><span class="field-num">6</span> Resources Assigned</h2>
+    <table class="ics-table" id="resources-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>ICS Position</th>
+                <th>Home Agency (and Unit)</th>
+                <th class="no-print-col">Del</th>
+            </tr>
+        </thead>
+        <tbody id="resources-body"></tbody>
+    </table>
+    <div class="btn-row">
+        <button class="btn btn-primary btn-sm" type="button" onclick="addResource()">+ Add Resource</button>
+    </div>
+    <p class="helper-text" style="margin-top:8px">Include first initial and last name for all individuals. Cell phone is optional.</p>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ SECTION 7: Activity Log -->
+<section class="section-activity">
+    <h2><span class="field-num">7</span> Activity Log</h2>
+    <p class="helper-text" style="margin-bottom:10px">Use 24-hour clock. Include date if the operational period covers more than one calendar day. Activities may include task assignments, completions, injuries, difficulties, notable communications, etc.</p>
+    <table class="ics-table" id="activity-table">
+        <thead>
+            <tr>
+                <th class="no-print-col" style="width: 32px;" title="Drag handle"></th>
+                <th class="col-datetime" style="cursor:pointer;" onclick="sortActivitiesByTime()" title="Click to sort by Date/Time">Date / Time ⇅</th>
+                <th>Notable Activities</th>
+                <th class="no-print-col">Del</th>
+            </tr>
+            <tr class="quick-entry-row no-print-row">
+                <td class="no-print-col"></td>
+                <td class="col-datetime">
+                    <input type="text" readonly value="Quick Entry" class="quick-entry-label">
+                </td>
+                <td>
+                    <select id="quick-entry-select" class="quick-entry-select">
+                        <option value="">-- Select Preset Activity --</option>
+                        <optgroup label="ALL STATIONS">
+                            <option value="STATION OPENED">STATION OPENED</option>
+                            <option value="STATION SECURED">STATION SECURED</option>
+                            <option value="VOICE Check In with Net Control">VOICE Check In with Net Control</option>
+                            <option value="VOICE Receipt of Bed Availability Report confirmed with <CALLSIGN>">VOICE Receipt of Bed Availability Report confirmed with &lt;CALLSIGN&gt;</option>
+                            <option value="VOICE Receipt of Resource Request #<CODE-NUMBER> confirmed with <CALLSIGN>">VOICE Receipt of Resource Request #&lt;CODE-NUMBER&gt; confirmed with &lt;CALLSIGN&gt;</option>
+                            <option value="VOICE Receipt of ICS-213 with <SUBJECT> confirmed with <CALLSIGN>">VOICE Receipt of ICS-213 with &lt;SUBJECT&gt; confirmed with &lt;CALLSIGN&gt;</option>
+                            <option value="VOICE Check Out with Net Control">VOICE Check Out with Net Control</option>
+                            <option value="APRS Beaconed Station Opened /H">APRS Beaconed Station Opened /H</option>
+                            <option value="APRS Beaconed Hospital Service Level Green /5">APRS Beaconed Hospital Service Level Green /5</option>
+                            <option value="APRS Beaconed Hospital Service Level Yellow /4">APRS Beaconed Hospital Service Level Yellow /4</option>
+                            <option value="APRS Beaconed Hospital Service Level Orange /3">APRS Beaconed Hospital Service Level Orange /3</option>
+                            <option value="APRS Beaconed Hospital Service Level Red /2">APRS Beaconed Hospital Service Level Red /2</option>
+                            <option value="APRS Beaconed Hospital Service Level Black /0">APRS Beaconed Hospital Service Level Black /0</option>
+                            <option value="APRS Beaconed Station Secured /.">APRS Beaconed Station Secured /.</option>
+                            <option value="WINLINK Check In Sent">WINLINK Check In Sent</option>
+                            <option value="WINLINK Bed Availability Report (HAvBED) Sent">WINLINK Bed Availability Report (HAvBED) Sent</option>
+                            <option value="WINLINK Resource Request #<CODE-NUMBER> sent to <CALLSIGN>">WINLINK Resource Request #&lt;CODE-NUMBER&gt; sent to &lt;CALLSIGN&gt;</option>
+                            <option value="WINLINK ICS-213 with Subject <SUBJECT> sent to <CALLSIGN>">WINLINK ICS-213 with Subject &lt;SUBJECT&gt; sent to &lt;CALLSIGN&gt;</option>
+                            <option value="WINLINK DYFI sent with CC: to <CALLSIGN>">WINLINK DYFI sent with CC: to &lt;CALLSIGN&gt;</option>
+                            <option value="WINLINK Check-Out sent">WINLINK Check-Out sent</option>
+                            <option value="WINLINK Commlog sent to <CALLSIGN>">WINLINK Commlog sent to &lt;CALLSIGN&gt;</option>
+                            <option value="VARA CHAT CQ Sent">VARA CHAT CQ Sent</option>
+                            <option value="VARA CHAT Bed Availability Report Sent to <CALLSIGN>">VARA CHAT Bed Availability Report Sent to &lt;CALLSIGN&gt;</option>
+                            <option value="VARA CHAT Resource Request #<CODE-NUMBER> sent to <CALLSIGN>">VARA CHAT Resource Request #&lt;CODE-NUMBER&gt; sent to &lt;CALLSIGN&gt;</option>
+                            <option value="VARA CHAT ICS-213 with Subject <SUBJECT> sent to <CALLSIGN>">VARA CHAT ICS-213 with Subject &lt;SUBJECT&gt; sent to &lt;CALLSIGN&gt;</option>
+                        </optgroup>
+                        <optgroup label="NET CONTROL STATION - NCS">
+                            <option value="Pre-Net Announcement broadcasted">Pre-Net Announcement broadcasted</option>
+                            <option value="Pre-Net Instructions &amp; Call for Emergency/Priority Traffic broadcasted">Pre-Net Instructions &amp; Call for Emergency/Priority Traffic broadcasted</option>
+                            <option value="Safety Considerations &amp; Environmental Advisories broadcasted">Safety Considerations &amp; Environmental Advisories broadcasted</option>
+                            <option value="Scenario Description &amp; Exercise Objectives broadcasted">Scenario Description &amp; Exercise Objectives broadcasted</option>
+                            <option value="Formal Voice Net opened &amp; ICS-214 Log Initiation called for">Formal Voice Net opened &amp; ICS-214 Log Initiation called for</option>
+                            <option value="Voice Roll Call / Check-Ins conducted">Voice Roll Call / Check-Ins conducted</option>
+                            <option value="Winlink Check-Ins &amp; APRS Status Updates directed">Winlink Check-Ins &amp; APRS Status Updates directed</option>
+                            <option value="Exercise Task / Poll Instructions (<TASK-NAME>) issued">Exercise Task / Poll Instructions (&lt;TASK-NAME&gt;) issued</option>
+                            <option value="Situational Awareness Update broadcasted">Situational Awareness Update broadcasted</option>
+                            <option value="Local Weather Report Submissions directed">Local Weather Report Submissions directed</option>
+                            <option value="Welfare Bulletin Message Submissions directed">Welfare Bulletin Message Submissions directed</option>
+                            <option value="Hospital Status / HAvBED Assessments directed">Hospital Status / HAvBED Assessments directed</option>
+                            <option value="Resource Requests &amp; Digital Traffic processed">Resource Requests &amp; Digital Traffic processed</option>
+                            <option value="Capacity / Status Survey conducted">Capacity / Status Survey conducted</option>
+                            <option value="Voice Net Control Changeover to <CALLSIGN> executed">Voice Net Control Changeover to &lt;CALLSIGN&gt; executed</option>
+                            <option value="Scenario Injects / Exercise Updates issued">Scenario Injects / Exercise Updates issued</option>
+                            <option value="Final Winlink &amp; APRS Check-Outs directed">Final Winlink &amp; APRS Check-Outs directed</option>
+                            <option value="Final Voice Check-Out Roll Call conducted">Final Voice Check-Out Roll Call conducted</option>
+                            <option value="Net closed &amp; Frequency returned to regular use">Net closed &amp; Frequency returned to regular use</option>
+                        </optgroup>
+                    </select>
+                </td>
+                <td class="no-print-col">
+                    <button class="btn btn-primary btn-xs" type="button" onclick="logQuickEntry()">LOG</button>
+                </td>
+            </tr>
+        </thead>
+        <tbody id="activity-body"></tbody>
+    </table>
+    <div class="btn-row">
+        <button class="btn btn-primary btn-sm" type="button" onclick="addActivity()">+ Add Entry</button>
+        <button class="btn btn-secondary btn-sm" type="button" onclick="sortActivitiesByTime()" title="Sort entries by Date/Time">⇅ Sort by Time</button>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ SECTION 8: Prepared By -->
+<section>
+    <h2><span class="field-num">8</span> Prepared By</h2>
+    <div class="grid-2">
+        <div class="field-group">
+            <label for="preparer-name">Name</label>
+            <input type="text" id="preparer-name" autocomplete="name">
+        </div>
+        <div class="field-group">
+            <label for="preparer-position">Position / Title</label>
+            <input type="text" id="preparer-position" autocomplete="off">
+        </div>
+    </div>
+    <div class="grid-2">
+        <div class="field-group">
+            <label for="preparer-signature">Signature (type full name)</label>
+            <input type="text" id="preparer-signature" autocomplete="off">
+        </div>
+        <div class="field-group">
+            <label for="preparer-datetime">Date / Time Prepared</label>
+            <input type="datetime-local" id="preparer-datetime">
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ RADIO OPERATOR SECTION -->
+<section class="operator-section">
+    <h2>Radio Operator Information</h2>
+    <div class="grid-2">
+        <div class="field-group">
+            <label for="callsign" class="required">Callsign</label>
+            <div class="input-action">
+                <input type="text" id="callsign" placeholder="e.g., K6OLI"
+                       oninput="this.value=this.value.toUpperCase()" autocomplete="off">
+                <button class="btn btn-secondary btn-sm" type="button" id="btn-hamdb" onclick="lookupHamDB()">🔍 HamDB</button>
+            </div>
+        </div>
+        <div class="field-group">
+            <label for="operator-name">Operator Name</label>
+            <input type="text" id="operator-name" autocomplete="name">
+        </div>
+    </div>
+    <div class="field-group">
+        <label for="facility-quick-select">Quick Selection (Hospital Directory)</label>
+        <select id="facility-quick-select" onchange="selectFacility(this)">
+            <option value="">-- Select Hospital / Facility --</option>
+        </select>
+    </div>
+    <div class="field-group">
+        <label for="operator-location">Location or Facility</label>
+        <input type="text" id="operator-location"
+               placeholder="e.g., Pasadena EOC, or street address" autocomplete="off">
+    </div>
+    <div class="field-group">
+        <label>UTC Timestamp</label>
+        <div class="input-action">
+            <input type="text" id="utc-datetime" readonly placeholder="YYYY-MM-DD HH:mm UTC">
+            <button class="btn btn-primary btn-sm" type="button" onclick="setUTC()">Update UTC</button>
+        </div>
+    </div>
+    <div class="grid-2">
+        <div class="field-group">
+            <label for="latitude">Latitude</label>
+            <input type="number" id="latitude" step="any" placeholder="34.052200">
+        </div>
+        <div class="field-group">
+            <label for="longitude">Longitude</label>
+            <input type="number" id="longitude" step="any" placeholder="-118.243700">
+        </div>
+    </div>
+    <div class="btn-row">
+        <button class="btn btn-primary btn-sm" type="button" onclick="getGPS()">📡 Get GPS</button>
+        <button class="btn btn-secondary btn-sm" type="button" onclick="checkOSM()">🗺 Verify on Map</button>
+    </div>
+    <div id="gps-error"></div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ EXPORT SECTION -->
+<section class="export-section">
+    <h2>Export</h2>
+    <div class="email-subject-bar">
+        <span class="email-subject-label">Suggested Email Subject:</span>
+        <span id="email-subject" class="email-subject-text"></span>
+        <button class="btn btn-secondary btn-xs" type="button" id="copy-subject-btn" onclick="copyEmailSubject()">&#128203; Copy</button>
+    </div>
+    <div class="btn-row">
+        <button class="btn btn-secondary" type="button" onclick="downloadJSON()">💾 Save JSON</button>
+        <button class="btn btn-secondary" type="button" id="btn-autosave-file" onclick="selectAutoSaveFile()" title="Connect a single JSON file on disk to overwrite automatically on every change">🔄 Live File Autosave</button>
+        <input class="btn btn-primary" type="submit" name="Submit" value="Winlink" id="winlink-submit">
+        <button class="btn btn-gold" type="button" onclick="window.print()">🖨 Print Form</button>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ IMPORT SECTION -->
+<section class="import-section">
+    <h2>Import Data</h2>
+    <div class="btn-row">
+        <button class="btn btn-secondary" type="button"
+                onclick="document.getElementById('json-upload').click()">📂 Load JSON</button>
+        <input type="file" id="json-upload" accept=".json" style="display:none"
+               onchange="loadJSON(event)">
+    </div>
+    <p class="helper-text">Importing overwrites current form values.</p>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ PURPOSE BAR / FOOTER -->
+<footer class="purpose-bar">
+    <strong>Purpose:</strong> Records details of notable activities at any ICS level, including single resources, equipment, Task Forces, etc. Provides incident activity documentation and after-action reference. &nbsp;
+    <strong>Origination:</strong> Any ICS position, as needed &nbsp;
+    <strong>Copies to:</strong> Supervisors → Documentation Unit; individuals retain a copy &nbsp;
+    <strong>Form:</strong> ICS 214 v3.1 &nbsp;|&nbsp;
+    <strong>Form Version:</strong> V09 &nbsp;|&nbsp;
+    <strong>Updated:</strong> 2026-11-26
+</footer>
+
+</form>
+</div><!-- /.container -->
+
+<script>
+/* ══════════════════════════════════════════════════════
+   STATE
+══════════════════════════════════════════════════════ */
+let resourceCount = 0;
+let activityCount = 0;
+
+/* Form identity + operator field IDs. Declared at the very top because
+   buildJSON()/onFormChange() reference FORM_VERSION from the first keystroke;
+   keeping them here avoids any temporal-dead-zone hazard. */
+const FORM_NAME = 'ICS214';
+const FORM_VERSION = 'V09';
+const FORM_UPDATED = '2026-11-26';
+const UTC_FIELD = 'utc-datetime';
+const LOC_FIELD = 'operator-location';
+const CS_FIELD  = 'callsign';
+
+const HOSPITAL_DIRECTORY = [
+    {"code":"ACH","name":"Alhambra Hospital Medical Center","address":"100 South Raymond Avenue Alhambra, CA 91801","lat":"34.0905","lon":"-118.1441"},
+    {"code":"AHM","name":"Catalina Island Medical Center","address":"100 Falls Canyon Road Avalon, CA 90704","lat":"33.3392","lon":"-118.3308"},
+    {"code":"AMH","name":"USC Arcadia Hospital","address":"300 West Huntington Drive Arcadia, CA 91007","lat":"34.1340","lon":"-118.0422"},
+    {"code":"AVH","name":"Antelope Valley Medical Center","address":"1600 West Avenue J Lancaster, CA 93534","lat":"34.6892","lon":"-118.1588"},
+    {"code":"BEV","name":"Adventist Health White Memorial Montebello","address":"309 W. Beverly Boulevard Montebello, CA 90640","lat":"34.0150","lon":"-118.1006"},
+    {"code":"BMC","name":"Southern California Hospital at Culver City","address":"3828 Delmas Terrace Culver City, CA 90231","lat":"34.0232","lon":"-118.3969"},
+    {"code":"CAL","name":"Dignity Health-California Hospital Medical Center","address":"1401 South Grand Avenue Los Angeles, CA 90015","lat":"34.0372","lon":"-118.2657"},
+    {"code":"CHH","name":"Children's Hospital Los Angeles","address":"4650 Sunset Boulevard Los Angeles, CA 90027","lat":"34.0979","lon":"-118.2906"},
+    {"code":"CHP","name":"Community Hospital of Huntington Park","address":"2623 E. Slauson Ave. Huntington Park, CA 90023","lat":"33.9895","lon":"-118.2243"},
+    {"code":"CNT","name":"Centinela Hospital Medical Center","address":"555 East Hardy Street Inglewood, CA 90301","lat":"33.9492","lon":"-118.3483"},
+    {"code":"CPM","name":"Coast Plaza Hospital","address":"13100 Studebaker Road Norwalk, CA 90650","lat":"33.9126","lon":"-118.0985"},
+    {"code":"CSM","name":"Cedars Sinai Medical Center","address":"8700 Beverly Boulevard Los Angeles, CA 90048","lat":"34.0765","lon":"-118.3800"},
+    {"code":"DCH","name":"PIH Health Downey Hospital","address":"11500 Brookshire Avenue Downey, CA 90241","lat":"33.9344","lon":"-118.1312"},
+    {"code":"DFM","name":"Cedars Sinai Marina Del Rey Hospital","address":"4650 Lincoln Boulevard Marina Del Rey, CA 90291","lat":"33.9820","lon":"-118.4403"},
+    {"code":"DHL","name":"UCI Health - Lakewood","address":"3700 S. Street Lakewood, CA 90712","lat":"33.8598","lon":"-118.1483"},
+    {"code":"ELA","name":"East Los Angeles Doctors Hospital","address":"4060 East Whittier Boulevard Los Angeles, CA 90023","lat":"34.0238","lon":"-118.1842"},
+    {"code":"ENH","name":"Encino Hospital Medical Center","address":"16237 Ventura Boulevard Encino, CA 91436","lat":"34.1570","lon":"-118.4872"},
+    {"code":"FPH","name":"Emanate Health Foothill Presbyterian Hospital","address":"250 South Grand Avenue Glendora, CA 91749","lat":"34.1334","lon":"-117.8725"},
+    {"code":"GAR","name":"Garfield Medical Center","address":"525 North Garfield Avenue Monterey Park, CA 91754","lat":"34.0677","lon":"-118.1234"},
+    {"code":"GEM","name":"Greater El Monte Community Hospital","address":"1701 Santa Anita Avenue South El Monte, CA 91733","lat":"34.0478","lon":"-118.0434"},
+    {"code":"GMH","name":"Dignity Health-Glendale Memorial Hospital and Health Center","address":"1420 South Central Avenue Glendale, CA 91204","lat":"34.1284","lon":"-118.2576"},
+    {"code":"GSH","name":"PIH Health Good Samaritan Hospital","address":"1225 Wilshire Blvd. Los Angeles, CA 90017","lat":"34.0534","lon":"-118.2654"},
+    {"code":"GWT","name":"Adventist Health Glendale","address":"1509 East Wilson Terrace Glendale, CA 91206","lat":"34.1467","lon":"-118.2294"},
+    {"code":"HCH","name":"Providence Holy Cross Medical Center","address":"15031 Rinaldi Street Mission Hills, CA 91345","lat":"34.2792","lon":"-118.4603"},
+    {"code":"HGH","name":"Harbor-UCLA Medical Center","address":"1000 West Carson Street Torrance, CA 90502","lat":"33.8310","lon":"-118.2922"},
+    {"code":"HMH","name":"Huntington Hospital","address":"100 West California Boulevard Pasadena, CA 91105","lat":"34.1337","lon":"-118.1519"},
+    {"code":"HMN","name":"Henry Mayo Newhall Hospital","address":"23845 West McBean Parkway Valencia, CA 91355","lat":"34.3978","lon":"-118.5536"},
+    {"code":"HWH","name":"UCLA West Valley Medical Center","address":"7300 Medical Center Drive West Hills, CA 91307","lat":"34.2028","lon":"-118.6293"},
+    {"code":"ICH","name":"Emanate Health Inter-Community Hospital","address":"210 West San Bernardino Road Covina, CA 91723","lat":"34.0880","lon":"-117.8934"},
+    {"code":"KFA","name":"Kaiser Foundation Hospital - Baldwin Park","address":"1011 Baldwin Park Boulevard Baldwin Park, CA 91706","lat":"34.0654","lon":"-117.9859"},
+    {"code":"KFB","name":"Kaiser Foundation Hospital - Downey","address":"9333 Imperial Highway Downey, CA 90242","lat":"33.9175","lon":"-118.1288"},
+    {"code":"KFH","name":"Kaiser Foundation Hospital - South Bay","address":"25825 South Vermont Avenue Harbor City, CA 90710","lat":"33.7881","lon":"-118.2954"},
+    {"code":"KFL","name":"Kaiser Foundation Hospital - Los Angeles","address":"4867 Sunset Boulevard Los Angeles, CA 90027","lat":"34.0983","lon":"-118.2956"},
+    {"code":"KFO","name":"Kaiser Foundation Hospital - Woodland Hills","address":"5601 De Soto Avenue Woodland Hills, CA 91367","lat":"34.1713","lon":"-118.5886"},
+    {"code":"KFP","name":"Kaiser Foundation Hospital - Panorama City","address":"13652 Cantara Street Panorama City, CA 91402","lat":"34.2197","lon":"-118.4308"},
+    {"code":"KFW","name":"Kaiser Foundation Hospital- West Los Angeles","address":"6041 Cadillac Avenue Los Angeles, CA 90034","lat":"34.0381","lon":"-118.3759"},
+    {"code":"LAG","name":"UCI Health - Los Alamitos (Orange County)","address":"3751 Katella Avenue Los Alamitos, CA 90720","lat":"33.8044","lon":"-118.0665"},
+    {"code":"LBM","name":"MemorialCare Long Beach Medical Center","address":"2801 Atlantic Avenue Long Beach, CA 90806","lat":"33.8076","lon":"-118.1872"},
+    {"code":"LCH","name":"Palmdale Regional Medical Center","address":"38600 Medical Center Drive Palmdale, CA 93551","lat":"34.5835","lon":"-118.1445"},
+    {"code":"LCM","name":"Providence Little Company of Mary Medical Center - Torrance","address":"4101 Torrance Boulevard Torrance, CA 90503","lat":"33.8382","lon":"-118.3568"},
+    {"code":"LMC","name":"Los Angeles General Medical Center","address":"1200 North State Street Los Angeles, CA 90033","lat":"34.0604","lon":"-118.2088"},
+    {"code":"LPI","name":"La Palma Intercommunity Hospital (Orange County)","address":"7901 Walker Street La Palma, CA 90623","lat":"33.8477","lon":"-118.0377"},
+    {"code":"LRR","name":"Los Robles Regional Medical Center (Ventura County)","address":"215 West Janss Road Thousand Oaks, CA 91360","lat":"34.2076","lon":"-118.8822"},
+    {"code":"MAC","name":"LA County EMS Agency","address":"10100 Pioneer Blvd, Santa Fe Springs, CA 90670","lat":"33.9441","lon":"-118.0804"},
+    {"code":"MCP","name":"Mission Community Hospital","address":"14850 Roscoe Boulevard Panorama City, CA 91402","lat":"34.2213","lon":"-118.4568"},
+    {"code":"MHG","name":"Memorial Hospital of Gardena","address":"1145 West Redondo Beach Boulevard Gardena, CA 90247","lat":"33.8931","lon":"-118.2951"},
+    {"code":"MLK","name":"Martin Luther King, Jr. Community Hospital","address":"1680 East 120th Street Los Angeles, CA 90059","lat":"33.9242","lon":"-118.2442"},
+    {"code":"MPH","name":"Monterey Park Hospital","address":"900 South Atlantic Boulevard Monterey Park, CA 91754","lat":"34.0496","lon":"-118.1385"},
+    {"code":"NOR","name":"Norwalk Community Hospital","address":"13222 Bloomfield Avenue Norwalk, CA 90650","lat":"33.9107","lon":"-118.0639"},
+    {"code":"NRH","name":"Dignity Health-Northridge Hospital Medical Center","address":"18300 Roscoe Boulevard Northridge, CA 91328","lat":"34.2206","lon":"-118.5320"},
+    {"code":"OVM","name":"Olive View Medical Center","address":"14445 Olive View Drive Sylmar, CA 91342","lat":"34.3244","lon":"-118.4484"},
+    {"code":"PAC","name":"Pacifica Hospital of the Valley","address":"9449 San Fernando Road Sun Valley, CA 91352","lat":"34.2410","lon":"-118.3959"},
+    {"code":"PIH","name":"PIH Health Whittier Hospital","address":"12401 East Washington Boulevard Whittier, CA 90602","lat":"33.9685","lon":"-118.0484"},
+    {"code":"PLB","name":"College Medical Center","address":"2776 Pacific Avenue Long Beach, CA 90806","lat":"33.8073","lon":"-118.1931"},
+    {"code":"PVC","name":"Pomona Valley Hospital Medical Center","address":"1798 North Garey Avenue Pomona, CA 91767","lat":"34.0771","lon":"-117.7506"},
+    {"code":"QOA","name":"Hollywood Presbyterian Medical Center","address":"1300 North Vermont Avenue Los Angeles, CA 90027","lat":"34.0958","lon":"-118.2915"},
+    {"code":"QVH","name":"Emanate Health Queen of the Valley Hospital","address":"1115 South Sunset Avenue West Covina, CA 91790","lat":"34.0649","lon":"-117.9463"},
+    {"code":"SDC","name":"San Dimas Community Hospital","address":"1350 West Covina Boulevard San Dimas, CA 91773","lat":"34.0992","lon":"-117.8348"},
+    {"code":"SFM","name":"St. Francis Medical Center","address":"3630 East Imperial Highway Lynwood, CA 90262","lat":"33.9298","lon":"-118.2031"},
+    {"code":"SGC","name":"San Gabriel Valley Medical Center","address":"438 West La Tunas Drive San Gabriel, CA 91776","lat":"34.1026","lon":"-118.1052"},
+    {"code":"SJD","name":"St. Jude Medical Center (Orange County)","address":"101 East Valencia Mesa Drive Fullerton, CA 92635","lat":"33.8946","lon":"-117.9272"},
+    {"code":"SJH","name":"Providence Saint John's Health Center","address":"2121 Santa Monica Blvd. Santa Monica, CA 90404","lat":"34.0299","lon":"-118.4788"},
+    {"code":"SJS","name":"Providence Saint Joseph Medical Center","address":"501 South Buena Vista Street Burbank, CA 91505","lat":"34.1560","lon":"-118.3284"},
+    {"code":"SMH","name":"Santa Monica-UCLA Medical Center","address":"1250 16th Street Santa Monica, CA 90404","lat":"34.0275","lon":"-118.4863"},
+    {"code":"SMM","name":"Dignity Health-St. Mary Medical Center","address":"1050 Linden Avenue Long Beach, CA 90813","lat":"33.7800","lon":"-118.1859"},
+    {"code":"SOC","name":"Sherman Oaks Hospital","address":"4929 Van Nuys Boulevard Sherman Oaks, CA 91403","lat":"34.1603","lon":"-118.4489"},
+    {"code":"SPP","name":"Providence Little Company of Mary Medical Center - San Pedro","address":"1300 West Seventh Street San Pedro, CA 90732","lat":"33.7381","lon":"-118.3041"},
+    {"code":"TOR","name":"Torrance Memorial Medical Center","address":"3330 West Lomita Boulevard Torrance, CA 90505","lat":"33.8120","lon":"-118.3437"},
+    {"code":"TRM","name":"Providence Cedars-Sinai Tarzana Medical Center","address":"18321 Clark Street Tarzana, CA 91356","lat":"34.1699","lon":"-118.5312"},
+    {"code":"UCI","name":"UC Irvine Medical Center (Orange County)","address":"101 The City Drive, R007E62 Orange, CA 92868","lat":"33.7861","lon":"-117.8855"},
+    {"code":"UCL","name":"Ronald Reagan UCLA Medical Center","address":"757 Westwood Plaza Los Angeles, CA 90095","lat":"34.0662","lon":"-118.4460"},
+    {"code":"VHH","name":"USC Verdugo Hills Hospital","address":"1812 Verdugo Boulevard Glendale, CA 91208","lat":"34.2055","lon":"-118.2168"},
+    {"code":"VPH","name":"Valley Presbyterian Hospital","address":"15107 Van Owen Street Van Nuys, CA 91405","lat":"34.1941","lon":"-118.4625"},
+    {"code":"WHH","name":"Whittier Hospital Medical Center","address":"9080 Colima Road Whittier, CA 90605","lat":"33.9504","lon":"-118.0046"},
+    {"code":"WMH","name":"Adventist Health White Memorial","address":"1720 Caesar Chavez Avenue Los Angeles, CA 90033","lat":"34.0505","lon":"-118.2167"}
+];
+
+function populateFacilitySelects() {
+    const sel = document.getElementById('facility-quick-select');
+    if (!sel) return;
+    HOSPITAL_DIRECTORY.forEach(h => {
+        const opt = document.createElement('option');
+        opt.value = `${h.code} - ${h.name}`;
+        opt.textContent = `${h.code} - ${h.name}`;
+        opt.dataset.code = h.code;
+        opt.dataset.name = h.name;
+        opt.dataset.address = h.address;
+        opt.dataset.lat = h.lat;
+        opt.dataset.lon = h.lon;
+        sel.appendChild(opt);
+    });
+}
+
+function onFormChange() {
+    updateEmailSubject();
+    autoSaveJSONOnchange();
+}
+
+/* ══════════════════════════════════════════════════════
+   DYNAMIC TABLE — RESOURCES ASSIGNED
+══════════════════════════════════════════════════════ */
+function addResource(data = {}) {
+    resourceCount++;
+    const id = 'res' + resourceCount;
+    const tr = document.createElement('tr');
+    tr.id = id;
+    tr.innerHTML = `
+        <td>
+            <input type="text" value="${esc(data.name || '')}"
+                   placeholder="First initial + Last name"
+                   oninput="onFormChange()" autocomplete="off">
+        </td>
+        <td>
+            <input type="text" value="${esc(data.position || '')}"
+                   placeholder="e.g., Finance Section Chief"
+                   oninput="onFormChange()" autocomplete="off">
+        </td>
+        <td>
+            <input type="text" value="${esc(data.agency || '')}"
+                   placeholder="e.g., Hospital / Agency Name"
+                   oninput="onFormChange()" autocomplete="off">
+        </td>
+        <td class="no-print-col">
+            <button class="btn btn-danger btn-xs" type="button" onclick="removeResource('${id}')">✕</button>
+        </td>
+    `;
+    document.getElementById('resources-body').appendChild(tr);
+}
+
+function removeResource(id) {
+    document.getElementById(id)?.remove();
+    onFormChange();
+}
+
+/* ══════════════════════════════════════════════════════
+   DYNAMIC TABLE — ACTIVITY LOG
+══════════════════════════════════════════════════════ */
+function addActivity(data = {}) {
+    activityCount++;
+    const id = 'act' + activityCount;
+    const tr = document.createElement('tr');
+    tr.id = id;
+    tr.innerHTML = `
+        <td class="no-print-col drag-handle" draggable="true" title="Click and drag to rearrange row">⣿</td>
+        <td class="col-datetime">
+            <input type="text" value="${esc(data.datetime || '')}"
+                   placeholder="YYYY-MM-DD HH:MM"
+                   oninput="onFormChange()" autocomplete="off"
+                   style="width:100%">
+        </td>
+        <td>
+            <textarea oninput="autoFillDateTime(this)"
+                      placeholder="Describe notable activities, task assignments, completions, communications…"
+                      rows="2">${esc(data.activity || '')}</textarea>
+        </td>
+        <td class="no-print-col">
+            <button class="btn btn-danger btn-xs" type="button" onclick="removeActivity('${id}')">✕</button>
+        </td>
+    `;
+    attachRowDragEvents(tr);
+    document.getElementById('activity-body').appendChild(tr);
+}
+
+let draggedRow = null;
+
+function attachRowDragEvents(tr) {
+    const handle = tr.querySelector('.drag-handle');
+    if (!handle) return;
+
+    handle.addEventListener('dragstart', (e) => {
+        draggedRow = tr;
+        tr.classList.add('dragging');
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', tr.id);
+    });
+
+    handle.addEventListener('dragend', () => {
+        if (draggedRow) {
+            draggedRow.classList.remove('dragging');
+            draggedRow = null;
+        }
+        document.querySelectorAll('#activity-body tr').forEach(r => r.classList.remove('drag-over-above', 'drag-over-below'));
+        onFormChange();
+    });
+
+    tr.addEventListener('dragover', (e) => {
+        if (!draggedRow || draggedRow === tr) return;
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'move';
+
+        const rect = tr.getBoundingClientRect();
+        const midY = rect.top + rect.height / 2;
+        const tbody = document.getElementById('activity-body');
+
+        if (e.clientY < midY) {
+            tr.classList.add('drag-over-above');
+            tr.classList.remove('drag-over-below');
+            tbody.insertBefore(draggedRow, tr);
+        } else {
+            tr.classList.add('drag-over-below');
+            tr.classList.remove('drag-over-above');
+            tbody.insertBefore(draggedRow, tr.nextSibling);
+        }
+    });
+
+    tr.addEventListener('dragleave', () => {
+        tr.classList.remove('drag-over-above', 'drag-over-below');
+    });
+
+    tr.addEventListener('drop', (e) => {
+        e.preventDefault();
+        tr.classList.remove('drag-over-above', 'drag-over-below');
+        if (draggedRow) {
+            draggedRow.classList.remove('dragging');
+            draggedRow = null;
+        }
+        onFormChange();
+    });
+}
+
+let sortAscending = true;
+function sortActivitiesByTime() {
+    const tbody = document.getElementById('activity-body');
+    const rows = Array.from(tbody.querySelectorAll('tr'));
+
+    const toTime = v => {
+        const m = /(\d{4})-(\d{2})-(\d{2})[ T](\d{1,2}):(\d{2})(?::(\d{2}))?/.exec(v);
+        return m ? Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0)) : NaN;
+    };
+
+    rows.sort((a, b) => {
+        const inputA = a.querySelector('td.col-datetime input[type="text"]');
+        const inputB = b.querySelector('td.col-datetime input[type="text"]');
+        const valA = inputA ? inputA.value.trim() : '';
+        const valB = inputB ? inputB.value.trim() : '';
+
+        if (!valA && !valB) return 0;
+        if (!valA) return 1;
+        if (!valB) return -1;
+
+        const tA = toTime(valA), tB = toTime(valB);
+        let cmp;
+        if (!Number.isNaN(tA) && !Number.isNaN(tB)) cmp = tA - tB;
+        else cmp = valA.localeCompare(valB, undefined, { numeric: true, sensitivity: 'base' });
+        return sortAscending ? cmp : -cmp;
+    });
+
+    sortAscending = !sortAscending;
+
+    rows.forEach(row => tbody.appendChild(row));
+    onFormChange();
+}
+
+let autoSaveFileHandle = null;
+let autoSaveDebounceTimer = null;
+
+function autoSaveJSONOnchange() {
+    if (!autoSaveFileHandle) return;
+    const data = buildJSON();
+
+    clearTimeout(autoSaveDebounceTimer);
+    autoSaveDebounceTimer = setTimeout(async () => {
+        try {
+            const writable = await autoSaveFileHandle.createWritable();
+            await writable.write(JSON.stringify(data, null, 2));
+            await writable.close();
+            const btn = document.getElementById('btn-autosave-file');
+            if (btn) {
+                btn.textContent = '✓ Live Autosave Active';
+                btn.classList.remove('btn-secondary');
+                btn.classList.add('btn-gold');
+            }
+        } catch (e) {
+            console.warn('Direct file overwrite failed:', e);
+            autoSaveFileHandle = null;
+            const btn = document.getElementById('btn-autosave-file');
+            if (btn) {
+                btn.textContent = '🔄 Live File Autosave';
+                btn.classList.remove('btn-gold');
+                btn.classList.add('btn-secondary');
+            }
+        }
+    }, 400);
+}
+
+async function selectAutoSaveFile() {
+    const now = new Date();
+    setUTC(now);
+    const defaultName = buildJsonFilename(now);
+
+    if ('showSaveFilePicker' in window) {
+        try {
+            autoSaveFileHandle = await window.showSaveFilePicker({
+                suggestedName: defaultName,
+                startIn: 'downloads',
+                types: [{
+                    description: 'JSON Backup File',
+                    accept: { 'application/json': ['.json'] }
+                }]
+            });
+            autoSaveJSONOnchange();
+            const btn = document.getElementById('btn-autosave-file');
+            if (btn) {
+                btn.textContent = '✓ Live Autosave Active';
+                btn.classList.remove('btn-secondary');
+                btn.classList.add('btn-gold');
+            }
+        } catch (e) {
+            if (e.name !== 'AbortError') {
+                console.error('Error selecting autosave file:', e);
+            }
+        }
+    } else {
+        alert('File System Access API is not supported by this browser.');
+    }
+}
+
+function removeActivity(id) {
+    document.getElementById(id)?.remove();
+    onFormChange();
+}
+
+/* Quick Entry Logger */
+function logQuickEntry() {
+    const select = document.getElementById('quick-entry-select');
+    const val = select.value.trim();
+    if (!val) return;
+
+    const now = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    const dtStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+
+    addActivity({
+        datetime: dtStr,
+        activity: val
+    });
+
+    select.value = '';
+    onFormChange();
+
+    const lastRowTextarea = document.querySelector('#activity-body tr:last-child textarea');
+    if (lastRowTextarea) {
+        lastRowTextarea.focus();
+    }
+}
+
+/* Create Log Entry with Form Link (Format: "FORM NAME opened", e.g. "HAvBED opened") */
+function openFormAndLog(formName, formFile) {
+    const now = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    const dtStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+
+    addActivity({
+        datetime: dtStr,
+        activity: `${formName} opened`
+    });
+    onFormChange();
+
+    const lastRowTextarea = document.querySelector('#activity-body tr:last-child textarea');
+    if (lastRowTextarea) {
+        lastRowTextarea.focus();
+    }
+
+    if (formFile) {
+        window.open(formFile, '_blank');
+    }
+}
+
+/* Create Simple Log Entry (e.g. "Check-In" or "Check-Out") */
+function logSimpleActivity(text) {
+    const now = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    const dtStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+
+    addActivity({
+        datetime: dtStr,
+        activity: text
+    });
+    onFormChange();
+
+    const lastRowTextarea = document.querySelector('#activity-body tr:last-child textarea');
+    if (lastRowTextarea) {
+        lastRowTextarea.focus();
+    }
+}
+
+/* Auto-stamp Date/Time when user begins typing a Notable Activity entry */
+function autoFillDateTime(textarea) {
+    const tr = textarea.closest('tr');
+    const dtInput = tr.querySelector('td input[type="text"]');
+    if (dtInput && !dtInput.value.trim()) {
+        const now = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        dtInput.value =
+            `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ` +
+            `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+    }
+    onFormChange();
+}
+
+/* HTML-escape helper for building innerHTML safely */
+function esc(s) {
+    return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+}
+
+/* ══════════════════════════════════════════════════════
+   JSON BUILD
+══════════════════════════════════════════════════════ */
+function buildJSON() {
+    const resources = [];
+    document.querySelectorAll('#resources-body tr').forEach(tr => {
+        const cells = tr.querySelectorAll('td input[type="text"]');
+        if (cells.length >= 3) {
+            resources.push({
+                name:        cells[0].value.trim(),
+                icsPosition: cells[1].value.trim(),
+                homeAgency:  cells[2].value.trim()
+            });
+        }
+    });
+
+    const activityLog = [];
+    document.querySelectorAll('#activity-body tr').forEach(tr => {
+        const dtEl  = tr.querySelector('td input[type="text"]');
+        const actEl = tr.querySelector('td textarea');
+        if (dtEl && actEl) {
+            activityLog.push({
+                dateTime:          dtEl.value.trim(),
+                notableActivities: actEl.value.trim()
+            });
+        }
+    });
+
+    return {
+        form:    'ICS214',
+        version: FORM_VERSION,
+        incident: {
+            name: document.getElementById('incident-name').value.trim(),
+            operationalPeriod: {
+                dateFrom: document.getElementById('op-date-from').value,
+                dateTo:   document.getElementById('op-date-to').value,
+                timeFrom: document.getElementById('op-time-from').value,
+                timeTo:   document.getElementById('op-time-to').value
+            }
+        },
+        unit: {
+            name:        document.getElementById('unit-name').value.trim(),
+            icsPosition: document.getElementById('ics-position').value.trim(),
+            homeAgency:  document.getElementById('home-agency').value.trim()
+        },
+        resourcesAssigned: resources,
+        activityLog:       activityLog,
+        preparedBy: {
+            name:      document.getElementById('preparer-name').value.trim(),
+            position:  document.getElementById('preparer-position').value.trim(),
+            signature: document.getElementById('preparer-signature').value.trim(),
+            dateTime:  document.getElementById('preparer-datetime').value
+        },
+        operator: {
+            callsign:         document.getElementById('callsign').value.trim(),
+            name:             document.getElementById('operator-name').value.trim(),
+            operatorLocation: document.getElementById('operator-location').value.trim(),
+            utc:              document.getElementById('utc-datetime').value,
+            latitude:         document.getElementById('latitude').value,
+            longitude:        document.getElementById('longitude').value
+        }
+    };
+}
+
+/* ══════════════════════════════════════════════════════
+   EXPORT ACTIONS
+══════════════════════════════════════════════════════ */
+async function downloadJSON() {
+    const now = new Date();
+    setUTC(now);
+    const data = buildJSON();
+    const fn = buildJsonFilename(now);
+
+    if ('showSaveFilePicker' in window) {
+        try {
+            const handle = await window.showSaveFilePicker({
+                suggestedName: fn,
+                startIn: 'downloads',
+                types: [{
+                    description: 'JSON Backup File',
+                    accept: { 'application/json': ['.json'] }
+                }]
+            });
+            const writable = await handle.createWritable();
+            await writable.write(JSON.stringify(data, null, 2));
+            await writable.close();
+            return;
+        } catch (e) {
+            if (e.name === 'AbortError') return;
+        }
+    }
+
+    const a    = document.createElement('a');
+    a.href     = URL.createObjectURL(
+        new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
+    );
+    a.download = fn;
+    a.click();
+}
+
+function prepareWinlinkSubmission() {
+    const incName  = document.getElementById('incident-name').value.trim();
+    const callsign = document.getElementById('callsign').value.trim();
+    if (!incName || !callsign) {
+        alert('Please complete Incident Name and Callsign before submitting.');
+        return false;
+    }
+
+    const form = document.getElementById('laxnortheast-ics214-form');
+    if (!form) return false;
+
+    const now = new Date();
+    setUTC(now);
+    const subject = document.getElementById('email-subject')?.textContent.trim() || '';
+    const fn = buildJsonFilename(now);
+    const json = JSON.stringify(buildJSON(), null, 2);
+    document.getElementById('winlink-subject').value = subject;
+    document.getElementById('winlink-message-body').value = json;
+    document.getElementById('parseme').value = json;
+    document.getElementById('winlink-attached-file').value = fn;
+    document.getElementById('winlink-attached-text').value = json;
+    return true;
+}
+
+/* ══════════════════════════════════════════════════════
+   IMPORT ACTIONS
+══════════════════════════════════════════════════════ */
+function applyJSONObject(d) {
+    if (!d) return;
+    const s = (id, val) => {
+        if (val !== undefined && val !== null)
+            document.getElementById(id).value = val;
+    };
+
+    if (d.incident) {
+        s('incident-name', d.incident.name);
+        if (d.incident.operationalPeriod) {
+            s('op-date-from', d.incident.operationalPeriod.dateFrom);
+            s('op-date-to',   d.incident.operationalPeriod.dateTo);
+            s('op-time-from', d.incident.operationalPeriod.timeFrom);
+            s('op-time-to',   d.incident.operationalPeriod.timeTo);
+        }
+    }
+    if (d.unit) {
+        s('unit-name',    d.unit.name);
+        s('ics-position', d.unit.icsPosition);
+        s('home-agency',  d.unit.homeAgency);
+    }
+    if (Array.isArray(d.resourcesAssigned)) {
+        document.getElementById('resources-body').innerHTML = '';
+        resourceCount = 0;
+        d.resourcesAssigned.forEach(row => addResource({
+            name:     row.name,
+            position: row.icsPosition,
+            agency:   row.homeAgency
+        }));
+    }
+    if (Array.isArray(d.activityLog)) {
+        document.getElementById('activity-body').innerHTML = '';
+        activityCount = 0;
+        d.activityLog.forEach(entry => addActivity({
+            datetime: entry.dateTime,
+            activity: entry.notableActivities
+        }));
+    }
+    if (d.preparedBy) {
+        s('preparer-name',      d.preparedBy.name);
+        s('preparer-position',  d.preparedBy.position);
+        s('preparer-signature', d.preparedBy.signature);
+        s('preparer-datetime',  d.preparedBy.dateTime);
+    }
+    if (d.operator) {
+        s('callsign',          d.operator.callsign);
+        s('operator-name',     d.operator.name);
+        s('operator-location', d.operator.operatorLocation);
+        s('utc-datetime',      d.operator.utc);
+        s('latitude',          d.operator.latitude);
+        s('longitude',         d.operator.longitude);
+    }
+    onFormChange();
+}
+
+function loadJSON(e) {
+    const f = e.target.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = ev => {
+        try {
+            const d = JSON.parse(ev.target.result);
+            applyJSONObject(d);
+        } catch (err) {
+            alert('Error parsing JSON: ' + err.message);
+        }
+        e.target.value = '';
+    };
+    r.readAsText(f);
+}
+
+/* ══════════════════════════════════════════════════════
+   UTC / GPS
+══════════════════════════════════════════════════════ */
+function getUTCParts(now = new Date()) {
+    const pad = n => String(n).padStart(2, '0');
+    const date = `${now.getUTCFullYear()}${pad(now.getUTCMonth() + 1)}${pad(now.getUTCDate())}`;
+    const time = `${pad(now.getUTCHours())}${pad(now.getUTCMinutes())}`;
+    const formatted = `${now.getUTCFullYear()}-${pad(now.getUTCMonth() + 1)}-${pad(now.getUTCDate())} ${pad(now.getUTCHours())}:${pad(now.getUTCMinutes())} UTC`;
+    return { date, time, formatted };
+}
+
+function setUTC(now = new Date()) {
+    const { formatted } = getUTCParts(now);
+    const el = document.getElementById(UTC_FIELD);
+    if (el) el.value = formatted;
+    onFormChange();
+}
+
+function getGPS() {
+    const err = document.getElementById('gps-error');
+    if (!err) return;
+    err.style.display = 'none';
+    if (!navigator.geolocation) {
+        err.textContent = 'Geolocation not supported by this browser.';
+        err.style.display = 'block';
+        return;
+    }
+    navigator.geolocation.getCurrentPosition(
+        pos => {
+            document.getElementById('latitude').value  = pos.coords.latitude.toFixed(6);
+            document.getElementById('longitude').value = pos.coords.longitude.toFixed(6);
+            onFormChange();
+        },
+        e => {
+            err.textContent = 'GPS error: ' + e.message;
+            err.style.display = 'block';
+        },
+        { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 }
+    );
+}
+
+function checkOSM() {
+    const la = document.getElementById('latitude').value;
+    const lo = document.getElementById('longitude').value;
+    if (la && lo)
+        window.open(`https://www.openstreetmap.org/?mlat=${la}&mlon=${lo}#map=15/${la}/${lo}`, '_blank');
+}
+
+/* ══════════════════════════════════════════════════════
+   WINLINK VIEWER & AUTO-LOAD MODE
+══════════════════════════════════════════════════════ */
+let isFormLocked = false;
+
+function setFormLock(lock) {
+    isFormLocked = lock;
+    const lockScope = document.querySelectorAll('section:not(.export-section):not(.import-section)');
+    lockScope.forEach(sec => {
+        sec.querySelectorAll('input, select, textarea').forEach(el => {
+            if (el.id === UTC_FIELD || el.classList.contains('quick-entry-label') || el.type === 'hidden' || el.type === 'file') return;
+            if (el.tagName === 'SELECT' || el.type === 'checkbox' || el.type === 'radio') {
+                el.disabled = lock;
+            } else {
+                el.readOnly = lock;
+            }
+            el.classList.toggle('locked-field', lock);
+        });
+        sec.querySelectorAll('button').forEach(btn => { btn.disabled = lock; });
+    });
+    document.querySelectorAll('.header-buttons button').forEach(btn => { btn.disabled = lock; });
+    document.querySelectorAll('.drag-handle').forEach(h => { h.draggable = !lock; });
+
+    const banner = document.getElementById('viewer-banner');
+    const bannerMsg = document.getElementById('banner-msg');
+    const toggleBtn = document.getElementById('btn-toggle-lock');
+    const wlSubmit = document.getElementById('winlink-submit');
+
+    if (banner) banner.style.display = 'flex';
+    if (lock) {
+        if (bannerMsg) bannerMsg.textContent = 'Viewing Received Winlink Activity Log (Read-only mode)';
+        if (toggleBtn) toggleBtn.textContent = '🔓 Unlock All Fields';
+        if (wlSubmit) wlSubmit.style.display = 'none';
+    } else {
+        if (bannerMsg) bannerMsg.textContent = 'Form Unlocked (Editing mode)';
+        if (toggleBtn) toggleBtn.textContent = '🔒 Re-lock Fields';
+        if (wlSubmit) wlSubmit.style.display = '';
+    }
+}
+
+function toggleFormLock() {
+    setFormLock(!isFormLocked);
+}
+
+function cleanWinlinkRaw(raw) {
+    if (!raw) return '';
+    return raw
+        .replace(/<br\s*[\/]?>/gi, '\n')
+        .replace(/&quot;/g, '"')
+        .replace(/&#34;/g, '"')
+        .replace(/&apos;/g, "'")
+        .replace(/&#39;/g, "'")
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&amp;/g, '&');
+}
+
+function checkAndLoadWinlinkData() {
+    const candidateIds = ['parseme', 'winlink-message-body', 'winlink-message', 'winlink-attached-text'];
+    let foundJson = null;
+
+    for (const id of candidateIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        let raw = (el.value || el.textContent || '').trim();
+        if (!raw) continue;
+        if (raw.startsWith('{var') || raw.startsWith('&lcub;var') || raw === '{var ' + el.name + '}') continue;
+
+        raw = cleanWinlinkRaw(raw);
+        const firstBrace = raw.indexOf('{');
+        const lastBrace = raw.lastIndexOf('}');
+        if (firstBrace !== -1 && lastBrace > firstBrace) {
+            try {
+                const parsed = JSON.parse(raw.substring(firstBrace, lastBrace + 1));
+                if (parsed && (parsed.activityLog || parsed.incident || parsed.form || parsed.operator)) {
+                    foundJson = parsed;
+                    break;
+                }
+            } catch (e) {
+                console.warn(`Failed parsing JSON from #${id}:`, e);
+            }
+        }
+    }
+
+    if (foundJson) {
+        applyJSONObject(foundJson);
+        updateEmailSubject();
+        setFormLock(true);
+    }
+}
+
+/* ══════════════════════════════════════════════════════
+   CLEAN PRINT — SUPPRESS PLACEHOLDERS & EMPTY DATE/TIME MASKS
+══════════════════════════════════════════════════════ */
+window.addEventListener('beforeprint', () => {
+    document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(el => {
+        el.dataset.savedPlaceholder = el.getAttribute('placeholder');
+        el.removeAttribute('placeholder');
+    });
+    document.querySelectorAll('input[type="date"], input[type="time"], input[type="datetime-local"]').forEach(el => {
+        if (!el.value) el.classList.add('print-empty-dt');
+    });
+});
+window.addEventListener('afterprint', () => {
+    document.querySelectorAll('[data-saved-placeholder]').forEach(el => {
+        el.setAttribute('placeholder', el.dataset.savedPlaceholder);
+        delete el.dataset.savedPlaceholder;
+    });
+    document.querySelectorAll('.print-empty-dt').forEach(el => {
+        el.classList.remove('print-empty-dt');
+    });
+});
+
+/* ══════════════════════════════════════════════════════
+   INITIALISE
+══════════════════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', () => {
+    populateFacilitySelects();
+    addResource();
+    addActivity();
+
+    window.addEventListener('beforeunload', autoSaveJSONOnchange);
+    window.addEventListener('pagehide', autoSaveJSONOnchange);
+
+    const now = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    document.getElementById('preparer-datetime').value =
+        `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
+
+    setUTC();
+
+    document.querySelectorAll('input, select, textarea').forEach(el => {
+        if (
+            !['utc-datetime', 'json-upload'].includes(el.id) &&
+            el.type !== 'file' &&
+            !el.readOnly
+        ) {
+            el.addEventListener('input', onFormChange);
+            el.addEventListener('change', onFormChange);
+        }
+    });
+
+    checkAndLoadWinlinkData();
+});
+
+/* ════════════════════════════════════════════════════════
+   HAMDB, FACILITY & FILENAME / EMAIL SUBJECT
+════════════════════════════════════════════════════════ */
+function lookupHamDB() {
+    const csEl = document.getElementById(CS_FIELD);
+    const cs = csEl ? csEl.value.trim() : '';
+    if (!cs) { alert('Please enter a Callsign to lookup.'); return; }
+    const btn = document.getElementById('btn-hamdb');
+    if (btn) btn.textContent = '⏳ ...';
+    fetch('https://api.hamdb.org/' + encodeURIComponent(cs) + '/json/LAXNORTHEAST')
+        .then(res => res.json())
+        .then(data => {
+            if (data && data.hamdb && data.hamdb.callsign) {
+                const info = data.hamdb.callsign;
+                if (info.fname || info.name) {
+                    const nameEl = document.getElementById('operator-name');
+                    if (nameEl) nameEl.value = [info.fname, info.name].filter(Boolean).join(' ');
+                    onFormChange();
+                } else {
+                    alert('No name record found for ' + cs);
+                }
+            } else {
+                alert('Callsign not found in HamDB.');
+            }
+        })
+        .catch(err => {
+            console.error('HamDB Lookup Error:', err);
+            alert('Error connecting to HamDB service.');
+        })
+        .finally(() => { if (btn) btn.textContent = '🔍 HamDB'; });
+}
+
+function selectFacility(selectEl) {
+    const opt = selectEl.options[selectEl.selectedIndex];
+    if (!opt || !opt.value) return;
+    const locEl = document.getElementById('operator-location');
+    const latEl = document.getElementById('latitude');
+    const lonEl = document.getElementById('longitude');
+    if (locEl) locEl.value = opt.value;
+    if (latEl && opt.dataset.lat) latEl.value = opt.dataset.lat;
+    if (lonEl && opt.dataset.lon) lonEl.value = opt.dataset.lon;
+    onFormChange();
+}
+
+function sanitizeFileSegment(str, allowSpaces = false) {
+    return String(str || '')
+        .replace(/[\\/:*?"<>|]/g, '')
+        .replace(/_/g, '-')
+        .replace(/\s+/g, allowSpaces ? ' ' : '')
+        .trim();
+}
+
+function extractFacilityCode(raw) {
+    const v = String(raw || '').trim();
+    if (!v) return '';
+    const m = v.match(/^([A-Za-z0-9]{3})(?:\s*-\s*|\s*$)/);
+    if (m) return m[1].toUpperCase();
+    const lower = v.toLowerCase();
+    const hit = HOSPITAL_DIRECTORY.find(h => h.name.toLowerCase() === lower);
+    if (hit) return hit.code;
+    return sanitizeFileSegment(v, true);
+}
+
+function resolveFacilityCode() {
+    return extractFacilityCode(document.getElementById(LOC_FIELD)?.value || '');
+}
+
+function getSubjectOrRequestNumber() {
+    return document.getElementById('incident-name')?.value || '';
+}
+
+function buildJsonFilename(now = new Date()) {
+    const { date, time } = getUTCParts(now);
+    const fac = resolveFacilityCode();
+    const detail = sanitizeFileSegment(getSubjectOrRequestNumber(), true);
+    const cs = sanitizeFileSegment((document.getElementById(CS_FIELD)?.value || '').toUpperCase(), false);
+    return [date, time, 'UTC', fac, FORM_NAME, detail, cs].filter(Boolean).join('_') + '.json';
+}
+
+function updateEmailSubject() {
+    const utcVal = document.getElementById(UTC_FIELD)?.value.trim() || '';
+    const m = utcVal.match(/(\d{4})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2})/);
+    const { date, time } = m ? { date: m[1] + m[2] + m[3], time: m[4] + m[5] } : getUTCParts(new Date());
+    const fac = resolveFacilityCode();
+    const detail = String(getSubjectOrRequestNumber() || '').trim();
+    const cs = (document.getElementById(CS_FIELD)?.value || '').trim().toUpperCase();
+    const el = document.getElementById('email-subject');
+    if (el) el.textContent = [date, time, 'UTC', fac, FORM_NAME, detail, cs].filter(Boolean).join(' ');
+}
+
+function copyEmailSubject() {
+    const text = document.getElementById('email-subject').textContent;
+    if (!text) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => flashCopyBtn());
+    } else {
+        const ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+        flashCopyBtn();
+    }
+}
+
+function flashCopyBtn() {
+    const btn = document.getElementById('copy-subject-btn');
+    if (!btn) return;
+    btn.textContent = '✓ Copied!';
+    setTimeout(() => { btn.textContent = '📋 Copy'; }, 1600);
+}
+</script>
+</body>
+</html>

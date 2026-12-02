@@ -1,0 +1,7 @@
+Form:LAXNORTHEAST_HAvBED.html,LAXNORTHEAST_HAvBED.html
+To:LAC-MAC;LAXNORTHEAST
+
+Subject:<var Subjectline>
+Readonly:True
+Msg:
+<var parseme>
