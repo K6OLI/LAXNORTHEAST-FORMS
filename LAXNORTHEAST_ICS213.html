@@ -6,7 +6,7 @@
     <title>ICS 213 — General Message</title>
     <style>
         /* ═══════════════════════════════════════════
-           LA COUNTY HOSPITAL FORMS DESIGN SYSTEM v09
+           LA COUNTY HOSPITAL FORMS DESIGN SYSTEM v10
            ─────────────────────────────────────────── */
         :root {
             --navy:        #1B2A4A;
@@ -294,7 +294,9 @@
             input, select, textarea {
                 padding: 3px 5px; font-size: 11pt;
                 min-height: 20px; border: 1px solid #888; border-radius: 2px;
+                color: #000 !important;
             }
+            select:disabled { opacity: 1 !important; }
             .field-group { margin-bottom: 6px; }
             .grid-2, .grid-3, .grid-2-narrow { gap: 7px; }
             textarea { overflow: hidden; resize: none; }
@@ -546,8 +548,8 @@
 
         <footer class="purpose-bar">
             <strong>Form:</strong> ICS 213 — General Message &nbsp;|&nbsp;
-            <strong>Form Version:</strong> V09 &nbsp;|&nbsp;
-            <strong>Updated:</strong> 2026-11-26
+            <strong>Form Version:</strong> V10 &nbsp;|&nbsp;
+            <strong>Updated:</strong> 2026-12-04
         </footer>
     </form>
     </main>
@@ -555,8 +557,8 @@
 
 <script>
     const FORM_NAME = 'ICS213';
-    const FORM_VERSION = 'V09';
-    const FORM_UPDATED = '2026-11-26';
+    const FORM_VERSION = 'V10';
+    const FORM_UPDATED = '2026-12-04';
     const UTC_FIELD = 'utc-datetime';
     const LOC_FIELD = 'operator-location';
     const CS_FIELD  = 'callsign';

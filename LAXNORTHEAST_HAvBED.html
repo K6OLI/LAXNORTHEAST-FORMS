@@ -6,7 +6,7 @@
     <title>LA County Bed Availability Report (HAvBED)</title>
     <style>
 /* ============================================================================
-   SECTION 1: CSS VARIABLES (Design Tokens) - LA COUNTY HOSPITAL FORMS DESIGN SYSTEM v09
+   SECTION 1: CSS VARIABLES (Design Tokens) - LA COUNTY HOSPITAL FORMS DESIGN SYSTEM v10
    ============================================================================ */
 :root {
     /* Primary Brand Colors */
@@ -325,7 +325,9 @@ select#service-level.locked-field {
     label { font-size: 7.5pt; margin-bottom: 2px; }
     input, select, textarea {
         padding: 3px 5px; font-size: 10pt; min-height: 18px; border: 1px solid #888; border-radius: 2px;
+        color: #000 !important;
     }
+    select:disabled { opacity: 1 !important; }
     textarea { overflow: hidden; resize: none; }
     input::placeholder, textarea::placeholder,
     input::-webkit-input-placeholder, textarea::-webkit-input-placeholder {
@@ -553,8 +555,8 @@ select#service-level.locked-field {
     <strong>Purpose:</strong> LA County DHS Bed Availability Report (HAvBED) Reference No. 1122.1. &nbsp;
     <strong>Origination:</strong> Fax to Medical Alert Center at (562) 378-1000 within 60 minutes of request. &nbsp;
     <strong>Document Meta:</strong> Effective: 03-19-09 | Revised: 07-01-26 | Supersedes: 04-01-23. &nbsp;|&nbsp;
-    <strong>Form Version:</strong> V09 &nbsp;|&nbsp;
-    <strong>Updated:</strong> 2026-11-26
+    <strong>Form Version:</strong> V10 &nbsp;|&nbsp;
+    <strong>Updated:</strong> 2026-12-04
 </footer>
 
 </div>
@@ -565,8 +567,8 @@ select#service-level.locked-field {
    ============================================================================ -->
 <script>
     const FORM_NAME = 'HAvBED';
-    const FORM_VERSION = 'V09';
-    const FORM_UPDATED = '2026-11-26';
+    const FORM_VERSION = 'V10';
+    const FORM_UPDATED = '2026-12-04';
     const TOP_FAC_FIELD = 'hospital-name';
     const UTC_FIELD = 'utc-datetime';
     const LOC_FIELD = 'operator-location';

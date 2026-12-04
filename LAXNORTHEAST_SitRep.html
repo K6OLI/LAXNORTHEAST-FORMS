@@ -6,7 +6,7 @@
     <title>SitRep — Situation Report</title>
     <style>
 /* ============================================================================
-   LA COUNTY HOSPITAL FORMS DESIGN SYSTEM v09 (Updated: 2026-11-27)
+   LA COUNTY HOSPITAL FORMS DESIGN SYSTEM v10 (Updated: 2026-12-04)
    Single-File Standalone HTML + Winlink Express Composer & Viewer Pattern
 
    SECTION 1: CSS VARIABLES (Design Tokens)
@@ -273,7 +273,9 @@ input.locked-field, textarea.locked-field, select.locked-field {
     input, select, textarea {
         padding: 3px 5px; font-size: 10pt;
         min-height: 18px; border: 1px solid #888; border-radius: 2px;
+        color: #000 !important;
     }
+    select:disabled { opacity: 1 !important; }
     select.infra-select {
         -webkit-print-color-adjust: exact; print-color-adjust: exact;
         border-left-width: 4px;
@@ -523,8 +525,8 @@ input.locked-field, textarea.locked-field, select.locked-field {
     <footer class="purpose-bar">
         <strong>Purpose:</strong> Standardized situation report for emergency operations and field communications &nbsp;|&nbsp;
         <strong>Form:</strong> SitRep — Situation Report &nbsp;|&nbsp;
-        <strong>Form Version:</strong> V09 &nbsp;|&nbsp;
-        <strong>Updated:</strong> 2026-11-27
+        <strong>Form Version:</strong> V10 &nbsp;|&nbsp;
+        <strong>Updated:</strong> 2026-12-04
     </footer>
 
 </form>
@@ -532,8 +534,8 @@ input.locked-field, textarea.locked-field, select.locked-field {
 
 <script>
 const FORM_NAME    = 'SitRep';
-const FORM_VERSION = 'V09';
-const FORM_UPDATED = '2026-11-27';
+const FORM_VERSION = 'V10';
+const FORM_UPDATED = '2026-12-04';
 const UTC_FIELD    = 'utc-datetime';
 const LOC_FIELD    = 'operator-location';
 const CS_FIELD     = 'callsign';

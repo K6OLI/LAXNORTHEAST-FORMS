@@ -6,7 +6,7 @@
     <title>MCI ED Capacity Poll (EDC)</title>
     <style>
 /* ============================================================================
-   SECTION 1: CSS VARIABLES (Design Tokens) - LA COUNTY HOSPITAL FORMS DESIGN SYSTEM v09
+   SECTION 1: CSS VARIABLES (Design Tokens) - LA COUNTY HOSPITAL FORMS DESIGN SYSTEM v10
    ============================================================================ */
 :root {
     /* Primary Brand Colors */
@@ -339,7 +339,9 @@ input.locked-field, textarea.locked-field, select.locked-field {
     label { font-size: 7.5pt; margin-bottom: 2px; }
     input, select, textarea {
         padding: 3px 5px; font-size: 10pt; min-height: 18px; border: 1px solid #888; border-radius: 2px;
+        color: #000 !important;
     }
+    select:disabled { opacity: 1 !important; }
     textarea { overflow: hidden; resize: none; }
     input::placeholder, textarea::placeholder,
     input::-webkit-input-placeholder, textarea::-webkit-input-placeholder {
@@ -602,8 +604,8 @@ input.locked-field, textarea.locked-field, select.locked-field {
     <strong>Purpose:</strong> MCI ED Capacity Poll — reporting hospital MCI triage capacity during a Mass Casualty Incident. &nbsp;
     <strong>Origination:</strong> Hospitals via Amateur Radio; fax to Medical Alert Center at (562) 906-4300 or send via Winlink to LAC-MAC within 60 minutes of request. &nbsp;
     <strong>Form:</strong> MCI ED Capacity Poll &nbsp;|&nbsp;
-    <strong>Form Version:</strong> V09 &nbsp;|&nbsp;
-    <strong>Updated:</strong> 2026-11-26
+    <strong>Form Version:</strong> V10 &nbsp;|&nbsp;
+    <strong>Updated:</strong> 2026-12-04
 </footer>
 
 </div>
@@ -614,8 +616,8 @@ input.locked-field, textarea.locked-field, select.locked-field {
    ============================================================================ -->
 <script>
     const FORM_NAME = 'EDC';
-    const FORM_VERSION = 'V09';
-    const FORM_UPDATED = '2026-11-26';
+    const FORM_VERSION = 'V10';
+    const FORM_UPDATED = '2026-12-04';
     const TOP_FAC_FIELD = 'hospital-name';
     const UTC_FIELD = 'utc-datetime';
     const LOC_FIELD = 'operator-location';

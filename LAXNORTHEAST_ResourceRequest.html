@@ -6,7 +6,7 @@
     <title>LA County Medical Resource Request (FIELD/HCF to Op Area)</title>
     <style>
 /* ============================================================================
-   SECTION 1: CSS VARIABLES (Design Tokens) - LA COUNTY HOSPITAL FORMS DESIGN SYSTEM v09
+   SECTION 1: CSS VARIABLES (Design Tokens) - LA COUNTY HOSPITAL FORMS DESIGN SYSTEM v10
    ============================================================================ */
 :root {
     /* Primary Brand Colors */
@@ -363,7 +363,9 @@ input.locked-field, textarea.locked-field, select.locked-field {
     label { font-size: 7pt; margin-bottom: 1px; }
     input, select, textarea {
         padding: 2px 4px; font-size: 8.5pt; min-height: 16px; border: 1px solid #888; border-radius: 2px;
+        color: #000 !important;
     }
+    select:disabled { opacity: 1 !important; }
     textarea { min-height: 28px; resize: none; overflow: hidden; }
     input::placeholder, textarea::placeholder,
     input::-webkit-input-placeholder, textarea::-webkit-input-placeholder {
@@ -678,8 +680,8 @@ input.locked-field, textarea.locked-field, select.locked-field {
 <footer class="purpose-bar">
     <strong>Purpose:</strong> Resource Request Medical and Health: FIELD/HCF to Op Area. E-mail completed form to: laemsadutyofficer@dhs.lacounty.gov &nbsp;
     <strong>Footnotes:</strong> 1-When EMS DOC activated MH-RR to be sent to Operations Section Coordinator | 2-HCF = Health Care Facility | 3-Priority: (E)mergent &lt;12 hours, (U)rgent &gt;12 hours or (S)ustainment. &nbsp;|&nbsp;
-    <strong>Form Version:</strong> V09 &nbsp;|&nbsp;
-    <strong>Updated:</strong> 2026-11-26
+    <strong>Form Version:</strong> V10 &nbsp;|&nbsp;
+    <strong>Updated:</strong> 2026-12-04
 </footer>
 
 </div>
@@ -705,8 +707,8 @@ input.locked-field, textarea.locked-field, select.locked-field {
    ============================================================================ -->
 <script>
     const FORM_NAME = 'ResourceRequest';
-    const FORM_VERSION = 'V09';
-    const FORM_UPDATED = '2026-11-26';
+    const FORM_VERSION = 'V10';
+    const FORM_UPDATED = '2026-12-04';
     const TOP_FAC_FIELD = 'reqAgency';
     const UTC_FIELD = 'utcDatetime';
     const LOC_FIELD = 'operatorLocation';

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Activity Log (ICS 214)</title>
 <style>
-/* ── LA COUNTY HOSPITAL FORMS DESIGN SYSTEM v09 ── */
+/* ── LA COUNTY HOSPITAL FORMS DESIGN SYSTEM v10 ── */
 :root {
     --navy:          #1B2A4A;
     --navy-mid:      #2C4270;
@@ -297,7 +297,9 @@ input.locked-field, textarea.locked-field, select.locked-field {
     input, select, textarea {
         padding: 3px 5px; font-size: 10pt;
         min-height: 18px; border: 1px solid #888; border-radius: 2px;
+        color: #000 !important;
     }
+    select:disabled { opacity: 1 !important; }
     textarea { overflow: hidden; resize: none; }
     input::placeholder, textarea::placeholder,
     input::-webkit-input-placeholder, textarea::-webkit-input-placeholder {
@@ -663,8 +665,8 @@ input.locked-field, textarea.locked-field, select.locked-field {
     <strong>Origination:</strong> Any ICS position, as needed &nbsp;
     <strong>Copies to:</strong> Supervisors → Documentation Unit; individuals retain a copy &nbsp;
     <strong>Form:</strong> ICS 214 v3.1 &nbsp;|&nbsp;
-    <strong>Form Version:</strong> V09 &nbsp;|&nbsp;
-    <strong>Updated:</strong> 2026-11-26
+    <strong>Form Version:</strong> V10 &nbsp;|&nbsp;
+    <strong>Updated:</strong> 2026-12-04
 </footer>
 
 </form>
@@ -681,8 +683,8 @@ let activityCount = 0;
    buildJSON()/onFormChange() reference FORM_VERSION from the first keystroke;
    keeping them here avoids any temporal-dead-zone hazard. */
 const FORM_NAME = 'ICS214';
-const FORM_VERSION = 'V09';
-const FORM_UPDATED = '2026-11-26';
+const FORM_VERSION = 'V10';
+const FORM_UPDATED = '2026-12-04';
 const UTC_FIELD = 'utc-datetime';
 const LOC_FIELD = 'operator-location';
 const CS_FIELD  = 'callsign';
